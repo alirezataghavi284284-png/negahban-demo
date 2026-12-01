@@ -1,0 +1,114 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.gstatic.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap"><title>نگهبان فروشگاه</title>
+
+<style>
+/* لایه‌چینش: هیروی سبز، بعد بخش‌های سفید/تیره با کارت‌ها؛ لهجه = سبزِ برند */
+:root{
+  --bg:#f3f7f5; --surface:#ffffff; --fg:#13241f; --muted:#5a6f68;
+  --line:#dde7e3; --brand:#0f7a60; --brand-d:#0f5c4a; --accent:#ffb020;
+  --red:#d2412f; --green:#15a06f;
+  --f-head:"Vazirmatn", system-ui, Tahoma, sans-serif;
+  --f-body:"Vazirmatn", system-ui, Tahoma, sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1512; --surface:#13201c; --fg:#eaf5f0; --muted:#9db3ac;
+  --line:#243732; --brand:#2bbd93; --brand-d:#18a07e; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0c1512; --surface:#13201c; --fg:#eaf5f0; --muted:#9db3ac;
+  --line:#243732; --brand:#2bbd93; --brand-d:#18a07e; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.8;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);line-height:1.25;text-wrap:balance;margin:0}
+a{color:inherit}
+.hero{background:linear-gradient(140deg,var(--brand-d),var(--brand) 60%,#18a07e);color:#fff;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.4rem);padding-bottom:3.4rem}
+.hero .in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 18px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:800}
+.hero h1 b{color:#ffe08a}
+.hero p{font-size:clamp(16px,2.4vw,20px);margin:18px 0 0;color:#e9fff7;max-width:40ch}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.tags span{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;font-size:14px}
+/* ماکاپ گوشی */
+.phone{background:#0e1621;border-radius:30px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.3);min-width:0}
+.phead{display:flex;gap:10px;align-items:center;color:#fff;padding:6px 8px 12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:19px}
+.phead small{color:#7d8e9e;display:block;font-size:11px}
+.msg{background:#fff;color:#13241f;border-radius:12px 12px 12px 4px;padding:12px 13px;font-size:13.5px;line-height:1.8}
+.msg b{display:block;margin-bottom:5px;color:#0e1621}
+.msg .r{display:block;margin:4px 0}
+.msg .cr{color:var(--red);font-weight:700}
+section{padding-block:clamp(40px,7vw,68px)}
+.eyebrow{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.04em}
+.lead{font-size:clamp(22px,3.4vw,30px);font-weight:800;margin-top:8px;max-width:22ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ic{font-size:26px}
+.card h3{font-size:18px;margin:10px 0 6px}
+.card p{color:var(--muted);margin:0;font-size:14.5px;line-height:1.7}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:18px;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--f-head)}
+.step h3{font-size:16px;margin:46px 0 6px}
+.step p{color:var(--muted);margin:0;font-size:14px}
+.cta{background:var(--brand-d);color:#fff;border-radius:20px;padding:40px;text-align:center;margin-block:10px}
+.cta h2{font-size:clamp(22px,3.6vw,32px);color:#fff}
+.cta p{color:#d9efe8;margin:12px auto 0;max-width:46ch}
+.price{display:inline-block;margin-top:20px;background:#fff;color:var(--brand-d);font-weight:800;border-radius:12px;padding:12px 24px;font-size:19px;font-family:var(--f-head)}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:26px;text-align:center}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.phone{max-width:340px;margin:0 auto}}
+</style></head><body>
+
+<div class="hero"><div class="wrap in">
+  <div>
+    <span class="badge">افزونهٔ ووکامرس · بله / روبیکا / تلگرام</span>
+    <h1>وقتی خرید از کار می‌افتد، <b>همان لحظه</b> خبرت می‌کند</h1>
+    <p>قطع درگاه پرداخت، افت غیرعادی فروش، خطای سایت و کندی را می‌گیرد — تا جلوی فروشِ ازدست‌رفته را بگیری.</p>
+    <div class="tags"><span>🔴 هشدار قطع درگاه</span><span>📉 تشخیص افت فروش</span><span>🟢 گزارش روزانه</span></div>
+  </div>
+  <div class="phone">
+    <div class="phead"><div class="av">🛡</div><div><strong style="color:#fff">نگهبان فروشگاه</strong><small>ربات · روبیکا/بله/تلگرام</small></div></div>
+    <div class="msg">
+      <b>🛡 نگهبان «فروشگاه شایگان»</b>
+      <span class="r cr">🔴 ۷ سفارش در سه ساعت گذشته ثبت شده ولی هیچ پرداختی موفق نبوده؛ احتمال خرابی درگاه.</span>
+      <span class="r cr">🔴 سفارش پرداخت‌شده در ۳ ساعت گذشته ۰ تا بوده؛ معمولاً حدود ۸ تا است.</span>
+      <span class="r">🟡 گواهی SSL تا ۶ روز دیگر منقضی می‌شود.</span>
+    </div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="eyebrow">مشکلی که حل می‌کند</div>
+  <div class="lead">بیشتر افزونه‌ها «سفارش جدید» را خبر می‌دهند. خطر اصلی، نبودِ سفارش است.</div>
+  <div class="grid">
+    <div class="card"><div class="ic">🔴</div><h3>قطع درگاه پرداخت</h3><p>اگر سفارش‌ها ثبت شوند ولی هیچ پرداختی موفق نباشد، فوری خبر می‌دهد.</p></div>
+    <div class="card"><div class="ic">📉</div><h3>افت غیرعادی فروش</h3><p>سفارش پرداخت‌شده را با میانگینِ همان ساعت‌ها در چهار هفتهٔ گذشته می‌سنجد؛ فروشگاهِ کم‌سفارش الکی هشدار نمی‌گیرد.</p></div>
+    <div class="card"><div class="ic">⚠️</div><h3>خطای جدی سایت</h3><p>خطای PHP را با نامِ افزونه یا قالبِ مقصر و راهنماییِ رفع گزارش می‌کند.</p></div>
+    <div class="card"><div class="ic">🐢</div><h3>کندی و باز نشدن</h3><p>صفحهٔ اول، سبد و تسویه را می‌پاید و کندی یا خطای باز شدن را خبر می‌دهد.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>SSL و روش پرداخت</h3><p>نزدیک‌شدنِ انقضای گواهی SSL و خاموش‌شدنِ ناگهانیِ یک روش پرداخت را اعلام می‌کند.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>گزارش روزانه</h3><p>هر شب ساعت ۲۱ یک خلاصهٔ فروش و سلامتِ فروشگاه می‌فرستد.</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="eyebrow">چطور کار می‌کند</div>
+  <div class="lead">سه قدم تا خیالِ راحت.</div>
+  <div class="how">
+    <div class="step"><h3>یک ربات بسازید</h3><p>در بله، روبیکا یا تلگرام یک ربات بسازید و توکنش را در تنظیمات بگذارید.</p></div>
+    <div class="step"><h3>شناسه را پیدا کنید</h3><p>به ربات «/start» بدهید و دکمهٔ «پیدا کردن شناسه» را بزنید؛ خودش پر می‌شود.</p></div>
+    <div class="step"><h3>نگهبان بیدار می‌شود</h3><p>هر ۱۵ دقیقه فروشگاه را چک می‌کند و فقط وقتی مشکلی باشد خبر می‌دهد.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap cta">
+  <h2>یک روز قطعِ درگاه، از قیمتِ این افزونه خیلی بیشتر ضرر می‌زند</h2>
+  <p>نگهبان فروشگاه بدون ارسالِ هیچ داده‌ای به بیرون جز پیام‌رسانِ خودتان، جلوی ضرر را می‌گیرد. سازگار با سیستم سفارش‌های پرسرعت ووکامرس (HPOS).</p>
+  <div class="price">افزونهٔ ووکامرس · نگهبان فروشگاه</div>
+  <div class="note" style="color:#bfe0d5">نیازمندی: وردپرس ۶٫۰+ · ووکامرس ۸٫۰+ · PHP ۷٫۴+</div>
+</div></div></section>
+
+<footer><div class="wrap">نگهبان فروشگاه — ساختهٔ نارون‌تک · این صفحه، دموِ معرفیِ محصول است.</div></footer>
+</body></html>
